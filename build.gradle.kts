@@ -42,8 +42,8 @@ tasks {
         pluginJars(fileTree("plugins"))
         minecraftVersion(minecraft)
         downloadPlugins {
-            hangar("ViaVersion", "5.11.0")
-            hangar("ViaBackwards", "5.11.0")
+            hangar("ViaVersion", "5.13.2")
+            hangar("ViaBackwards", "5.13.2")
         }
     }
     jar {
