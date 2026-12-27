@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Pack path
+ * @param path the resource path
  */
 public record PackPath(String path) implements Comparable<PackPath> {
 
