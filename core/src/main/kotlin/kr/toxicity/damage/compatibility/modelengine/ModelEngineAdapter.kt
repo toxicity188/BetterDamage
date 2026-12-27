@@ -8,7 +8,7 @@ import net.jodah.expiringmap.ExpiringMap
 import org.bukkit.entity.Entity
 import java.util.concurrent.TimeUnit
 
-class CurrentModelEngineAdapter : ModelAdapter {
+class ModelEngineAdapter : ModelAdapter {
 
     private val blueprintCache = ExpiringMap.builder()
         .maxSize(256)
