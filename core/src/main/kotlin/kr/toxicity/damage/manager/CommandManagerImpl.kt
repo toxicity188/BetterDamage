@@ -4,6 +4,7 @@ import kr.toxicity.damage.api.ReloadState
 import kr.toxicity.damage.api.data.DamageEffectData
 import kr.toxicity.damage.api.manager.CommandManager
 import kr.toxicity.damage.api.pack.PackAssets
+import kr.toxicity.damage.api.util.MinecraftVersion
 import kr.toxicity.damage.command.effect
 import kr.toxicity.damage.command.register
 import kr.toxicity.damage.command.skin
@@ -29,7 +30,7 @@ object CommandManagerImpl : CommandManager {
             PLUGIN,
             ExecutionCoordinator.simpleCoordinator()
         ).apply {
-            if (hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER)) {
+            if (hasCapability(CloudBukkitCapabilities.NATIVE_BRIGADIER) && PLUGIN.version() < MinecraftVersion.V26_4) { //TODO remove version check if cloud-paper is updated.
                 registerBrigadier()
                 brigadierManager().setNativeNumberSuggestions(true)
             } else if (hasCapability(CloudBukkitCapabilities.ASYNCHRONOUS_COMPLETION)) registerAsynchronousCompletions()
