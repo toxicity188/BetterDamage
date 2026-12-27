@@ -26,6 +26,14 @@ public record MinecraftVersion(int first, int second, int third) implements Comp
     }
 
     /**
+     * 26.4.1
+     */
+    public static final MinecraftVersion V26_4_1 = new MinecraftVersion(26, 4, 1);
+    /**
+     * 26.4
+     */
+    public static final MinecraftVersion V26_4 = new MinecraftVersion(26, 4, 0);
+    /**
      * 26.3
      */
     public static final MinecraftVersion V26_3 = new MinecraftVersion(26, 3, 0);

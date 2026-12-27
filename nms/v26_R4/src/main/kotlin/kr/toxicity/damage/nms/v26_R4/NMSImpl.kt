@@ -1,4 +1,4 @@
-package kr.toxicity.damage.nms.v26_R3
+package kr.toxicity.damage.nms.v26_R4
 
 import io.papermc.paper.adventure.PaperAdventure
 import kr.toxicity.damage.api.BetterDamage
@@ -15,7 +15,6 @@ import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.util.Brightness
 import net.minecraft.world.entity.Display
 import net.minecraft.world.entity.EntityTypes
-import net.minecraft.world.entity.PositionPath
 import org.bukkit.Location
 import org.bukkit.craftbukkit.CraftWorld
 import org.bukkit.craftbukkit.entity.CraftPlayer
@@ -27,7 +26,7 @@ import java.util.*
 import java.util.concurrent.ConcurrentHashMap
 
 class NMSImpl : NMS {
-    override fun version(): NMSVersion = NMSVersion.V26_R3
+    override fun version(): NMSVersion = NMSVersion.V26_R4
     override fun create(location: Location): DamageDisplay = DamageDisplayImpl(location)
 
     private class DamageDisplayImpl(
@@ -102,7 +101,7 @@ class NMSImpl : NMS {
         }
 
         override fun update() {
-            val sync = ClientboundEntityPositionSyncPacket(display.id, PositionPath.of(display.position()), display.yRot, display.xRot, display.onGround)
+            val sync = ClientboundEntityPositionSyncPacket.of(display)
             val packet = display.entityData.packDirty()?.let {
                 listOf(
                     sync,

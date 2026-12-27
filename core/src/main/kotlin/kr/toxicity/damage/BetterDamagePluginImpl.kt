@@ -40,7 +40,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 import java.util.function.BiConsumer
 import java.util.jar.JarFile
 
-private typealias LatestNMS = kr.toxicity.damage.nms.v26_R3.NMSImpl
+private typealias LatestNMS = kr.toxicity.damage.nms.v26_R4.NMSImpl
 
 class BetterDamagePluginImpl : JavaPlugin(), BetterDamagePlugin {
 
@@ -106,7 +106,7 @@ class BetterDamagePluginImpl : JavaPlugin(), BetterDamagePlugin {
         audiences()
         val manager = Bukkit.getPluginManager()
         nms = when (version) {
-            MinecraftVersion.V26_3 -> LatestNMS()
+            MinecraftVersion.V26_3, MinecraftVersion.V26_4, MinecraftVersion.V26_4_1 -> LatestNMS()
             MinecraftVersion.V26_2 -> kr.toxicity.damage.nms.v26_R2.NMSImpl()
             MinecraftVersion.V26_1, MinecraftVersion.V26_1_1, MinecraftVersion.V26_1_2 -> kr.toxicity.damage.nms.v26_R1.NMSImpl()
             MinecraftVersion.V1_21_11 -> kr.toxicity.damage.nms.v1_21_R7.NMSImpl()
